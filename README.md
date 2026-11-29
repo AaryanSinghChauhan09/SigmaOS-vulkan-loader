@@ -14,3 +14,13 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## Usage
+
+```bash
+sigmaos-vulkan-loader --help    # info | icd | status
+```
+
+## Commands
+
+`info | icd | status`
