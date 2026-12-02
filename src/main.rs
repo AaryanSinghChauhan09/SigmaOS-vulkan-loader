@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS Vulkan loader CLI
 
-use vulkan_loader::{Extension, Layer, Loader, LoaderType, LayerType, VulkanLoader};
 use std::path::PathBuf;
 use std::process::exit;
+use vulkan_loader::{Extension, Layer, LayerType, Loader, LoaderType, VulkanLoader};
 
 fn state_path() -> PathBuf {
     VulkanLoader::state_path()
@@ -96,13 +96,22 @@ fn main() {
             }
             "list-loaders" => {
                 for l in mgr.list_loaders() {
-                    println!("{} — {} ({:?}) — {} — {}", l.id, l.name, l.kind, l.library_path.display(), l.version);
+                    println!(
+                        "{} — {} ({:?}) — {} — {}",
+                        l.id,
+                        l.name,
+                        l.kind,
+                        l.library_path.display(),
+                        l.version
+                    );
                 }
                 println!("count: {}", mgr.loader_count());
             }
             "add-layer" => {
                 if args.len() != 5 {
-                    return Err("usage: sigmaos-vulkan-loader add-layer <id> <name> <type> <path>".into());
+                    return Err(
+                        "usage: sigmaos-vulkan-loader add-layer <id> <name> <type> <path>".into(),
+                    );
                 }
                 let layer = Layer {
                     id: args[1].clone(),
@@ -125,13 +134,22 @@ fn main() {
             }
             "list-layers" => {
                 for l in mgr.list_layers() {
-                    println!("{} — {} ({:?}) — {}", l.id, l.name, l.kind, l.library_path.display());
+                    println!(
+                        "{} — {} ({:?}) — {}",
+                        l.id,
+                        l.name,
+                        l.kind,
+                        l.library_path.display()
+                    );
                 }
                 println!("count: {}", mgr.layer_count());
             }
             "add-instance-ext" => {
                 if args.len() < 4 {
-                    return Err("usage: sigmaos-vulkan-loader add-instance-ext <name> <version> [required]".into());
+                    return Err(
+                        "usage: sigmaos-vulkan-loader add-instance-ext <name> <version> [required]"
+                            .into(),
+                    );
                 }
                 let version: u32 = args[3].parse().map_err(|_| "invalid version".to_string())?;
                 let required = args.get(4).map(|s| s == "true").unwrap_or(false);
@@ -145,7 +163,10 @@ fn main() {
             }
             "add-device-ext" => {
                 if args.len() < 4 {
-                    return Err("usage: sigmaos-vulkan-loader add-device-ext <name> <version> [required]".into());
+                    return Err(
+                        "usage: sigmaos-vulkan-loader add-device-ext <name> <version> [required]"
+                            .into(),
+                    );
                 }
                 let version: u32 = args[3].parse().map_err(|_| "invalid version".to_string())?;
                 let required = args.get(4).map(|s| s == "true").unwrap_or(false);
@@ -159,12 +180,22 @@ fn main() {
             }
             "list-instance-exts" => {
                 for ext in mgr.list_instance_extensions() {
-                    println!("{} — v{} {}", ext.name, ext.version, if ext.required { "(required)" } else { "" });
+                    println!(
+                        "{} — v{} {}",
+                        ext.name,
+                        ext.version,
+                        if ext.required { "(required)" } else { "" }
+                    );
                 }
             }
             "list-device-exts" => {
                 for ext in mgr.list_device_extensions() {
-                    println!("{} — v{} {}", ext.name, ext.version, if ext.required { "(required)" } else { "" });
+                    println!(
+                        "{} — v{} {}",
+                        ext.name,
+                        ext.version,
+                        if ext.required { "(required)" } else { "" }
+                    );
                 }
             }
             "path" => {
