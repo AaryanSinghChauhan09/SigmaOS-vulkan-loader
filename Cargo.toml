@@ -3,7 +3,7 @@ name = "SigmaOS-vulkan-loader"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS vulkan-loader component"
+description = "SigmaOS vulkan-loader component - backend dispatch"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
