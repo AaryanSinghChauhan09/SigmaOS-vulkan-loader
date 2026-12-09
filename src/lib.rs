@@ -1,5 +1,11 @@
 //! vulkan-loader — backend-dispatch library.
+//!
+//! Plus the loader manifest layer: dependency-free JSON parser and
+//! Vulkan ICD/layer manifest discovery + search-path resolution.
 #![forbid(unsafe_code)]
+
+pub mod icd;
+pub mod json;
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus};
