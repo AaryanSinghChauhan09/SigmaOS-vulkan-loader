@@ -1,6 +1,6 @@
 ---
 name: sigmaos-vulkan-loader-maintenance
-description: Maintain SigmaOS-vulkan-loader (system): Vulkan loader: ICD and layer dispatch
+description: "Maintain SigmaOS-vulkan-loader (system): Vulkan loader: ICD and layer dispatch"
 ---
 
 # SigmaOS-vulkan-loader Maintenance & Parity Skill
