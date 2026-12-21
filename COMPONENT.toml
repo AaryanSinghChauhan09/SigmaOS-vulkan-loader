@@ -7,7 +7,7 @@ description = "Vulkan loader: ICD and layer dispatch"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-vulkan-loader"]
 depends_on = []
 
 [maturity]
