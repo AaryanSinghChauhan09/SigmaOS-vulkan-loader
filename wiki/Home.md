@@ -4,7 +4,7 @@ Vulkan loader: ICD and layer dispatch
 
 ## Overview
 
-`SigmaOS-vulkan-loader` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-vulkan-loader` — Vulkan loader: ICD and layer dispatch. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
