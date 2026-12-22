@@ -4,7 +4,7 @@ Vulkan loader: ICD and layer dispatch
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-vulkan-loader`
 - **Maturity:** Implemented
 - **Language:** rust
 
